@@ -1,0 +1,60 @@
+# Personal To-Do App â€“ GetFly Technologies Internship Assignment
+
+A complete multi-user personal to-do web application. Users register, log in, manage their own tasks (create, edit, delete, complete, reopen), view an overview dashboard, and update their profile/password. Every user sees only their own data.
+
+## Features
+- **Authentication:** Register/login/logout; JWT stored in an HTTP-only cookie; bcrypt password hashing; protected routes
+- **Task management:** Create, edit, delete tasks; complete/reopen; search/filter/priority/sort
+- **Dashboard:** Overview cards (Total/Pending/Completed/Overdue) + category views (All/Upcoming/Completed/Overdue)
+- **Profile & settings:** Update name/email (unique enforced); change password (requires current password)
+- **Privacy:** Strict backend ownership checks - users can never see or modify another user's tasks
+
+## Technology Stack
+| Layer | Technology |
+|---|---|
+| Frontend | React 18, Vite, JavaScript, CSS, React Router, Axios |
+| Backend | Node.js, Express, JavaScript, JWT, bcryptjs |
+| Database | MongoDB, Mongoose |
+
+## Installation
+**Server:** `cd server && npm install && cp .env.example .env && npm run dev` (http://localhost:5000)  
+**Client:** `cd client && npm install && npm run dev` (http://localhost:5173, proxies /api â†’ server)
+
+## Testing
+**Backend:** `cd server && npm test` (26 automated API tests with mongodb-memory-server)  
+**Frontend:** `cd client && npm test` (5 date utility tests)
+
+## Environment Variables (`server/.env`)
+| Variable | Meaning | Example |
+|---|---|---|
+| `PORT` | Express port | `5000` |
+| `MONGODB_URI` | MongoDB connection | `mongodb://127.0.0.1:27017/personal-todo` **or** Atlas URI |
+| `JWT_SECRET` | JWT signing secret | `a-long-random-string` |
+| `CLIENT_URL` | Frontend origin | `http://localhost:5173` |
+| `NODE_ENV` | `development` / `production` / `test` | `development` |
+
+`.env` is git-ignored. Never commit real secrets.
+
+## Privacy & Ownership
+- Every task query filters by the authenticated user's ID from verified JWT middleware
+- `GET /api/tasks` returns only the logged-in user's tasks
+- `POST /api/tasks` assigns the authenticated user's ID automatically
+- `PUT/DELETE/PATCH /api/tasks/:id` only succeeds if the task belongs to the logged-in user
+- 404 response for any foreignâ€‘task access (no data leakage)
+- No admin account, no task sharing, no assignment to other users
+
+## API Endpoints
+- **Auth:** `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
+- **Tasks:** `GET/POST /api/tasks`, `GET/PUT/DELETE/PATCH /api/tasks/:id`, `PATCH /api/tasks/:id/status`
+- **Profile:** `GET/PUT /api/users/profile`, `PATCH /api/users/change-password`
+
+## Documentation
+- `TASKS.md` â€“ Full requirement checklist with status
+- `STAGING.md` â€“ Development progress log
+- `STYLEGUIDE.md` â€“ UI colours, typography, spacing rules
+- `RULES.md` â€“ Coding standards, security, simplicity rules
+- `PROMPTS.md` â€“ Context for AIâ€‘assisted development
+
+---
+
+This repository is ready for the GetFly Technologies Internship Assignment submission.
