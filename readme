@@ -1,60 +1,130 @@
-# Personal To-Do App â€“ GetFly Technologies Internship Assignment
+# Personal To-Do App
 
-A complete multi-user personal to-do web application. Users register, log in, manage their own tasks (create, edit, delete, complete, reopen), view an overview dashboard, and update their profile/password. Every user sees only their own data.
+A simple task management web application built as part of the GetFly Technologies internship assignment.
 
-## Features
-- **Authentication:** Register/login/logout; JWT stored in an HTTP-only cookie; bcrypt password hashing; protected routes
-- **Task management:** Create, edit, delete tasks; complete/reopen; search/filter/priority/sort
-- **Dashboard:** Overview cards (Total/Pending/Completed/Overdue) + category views (All/Upcoming/Completed/Overdue)
-- **Profile & settings:** Update name/email (unique enforced); change password (requires current password)
-- **Privacy:** Strict backend ownership checks - users can never see or modify another user's tasks
+Users can create an account and manage their personal tasks in one place.
 
-## Technology Stack
-| Layer | Technology |
-|---|---|
-| Frontend | React 18, Vite, JavaScript, CSS, React Router, Axios |
-| Backend | Node.js, Express, JavaScript, JWT, bcryptjs |
-| Database | MongoDB, Mongoose |
-
-## Installation
-**Server:** `cd server && npm install && cp .env.example .env && npm run dev` (http://localhost:5000)  
-**Client:** `cd client && npm install && npm run dev` (http://localhost:5173, proxies /api â†’ server)
-
-## Testing
-**Backend:** `cd server && npm test` (26 automated API tests with mongodb-memory-server)  
-**Frontend:** `cd client && npm test` (5 date utility tests)
-
-## Environment Variables (`server/.env`)
-| Variable | Meaning | Example |
-|---|---|---|
-| `PORT` | Express port | `5000` |
-| `MONGODB_URI` | MongoDB connection | `mongodb://127.0.0.1:27017/personal-todo` **or** Atlas URI |
-| `JWT_SECRET` | JWT signing secret | `a-long-random-string` |
-| `CLIENT_URL` | Frontend origin | `http://localhost:5173` |
-| `NODE_ENV` | `development` / `production` / `test` | `development` |
-
-`.env` is git-ignored. Never commit real secrets.
-
-## Privacy & Ownership
-- Every task query filters by the authenticated user's ID from verified JWT middleware
-- `GET /api/tasks` returns only the logged-in user's tasks
-- `POST /api/tasks` assigns the authenticated user's ID automatically
-- `PUT/DELETE/PATCH /api/tasks/:id` only succeeds if the task belongs to the logged-in user
-- 404 response for any foreignâ€‘task access (no data leakage)
-- No admin account, no task sharing, no assignment to other users
-
-## API Endpoints
-- **Auth:** `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me`
-- **Tasks:** `GET/POST /api/tasks`, `GET/PUT/DELETE/PATCH /api/tasks/:id`, `PATCH /api/tasks/:id/status`
-- **Profile:** `GET/PUT /api/users/profile`, `PATCH /api/users/change-password`
-
-## Documentation
-- `TASKS.md` â€“ Full requirement checklist with status
-- `STAGING.md` â€“ Development progress log
-- `STYLEGUIDE.md` â€“ UI colours, typography, spacing rules
-- `RULES.md` â€“ Coding standards, security, simplicity rules
-- `PROMPTS.md` â€“ Context for AIâ€‘assisted development
+<p align="center">
+  <a href="#features">Features</a> •
+  <a href="#tech-stack">Tech Stack</a> •
+  <a href="#setup">Setup</a> •
+  <a href="#privacy">Privacy</a>
+</p>
 
 ---
 
-This repository is ready for the GetFly Technologies Internship Assignment submission.
+## Features
+
+- Create an account and log in securely
+- Add, edit and delete tasks
+- Mark tasks as completed or reopen them
+- Set task priority and due date/time
+- View pending, completed, upcoming and overdue tasks
+- Search and filter tasks
+- Update profile details
+- Change account password
+
+## Tech Stack
+
+| Part | Technology |
+|---|---|
+| Frontend | React.js, Vite, CSS |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose |
+| Authentication | JWT, bcryptjs |
+
+## Preview
+
+The application includes:
+
+- Login and registration
+- Task dashboard
+- Task creation and editing
+- Profile and settings
+
+## Setup
+
+<details>
+<summary><strong>1. Clone the repository</strong></summary>
+
+```bash
+git clone https://github.com/smlsamiksha/Todoweb.git
+cd Todoweb
+```
+</details>
+
+<details>
+<summary><strong>2. Setup the backend</strong></summary>
+
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file inside the server folder.
+
+Add the following configuration:
+
+```env
+PORT=5000
+MONGODB_URI=your_mongodb_connection_string
+JWT_SECRET=your_secret_key
+CLIENT_URL=http://localhost:5173
+NODE_ENV=development
+```
+
+Start the backend:
+
+```bash
+npm run dev
+```
+</details>
+
+<details>
+<summary><strong>3. Setup the frontend</strong></summary>
+
+Open another terminal:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open the application:
+
+http://localhost:5173
+</details>
+
+## Privacy
+
+Each task belongs to the user who created it.
+
+The backend checks task ownership before allowing users to view, edit or delete tasks.
+
+Passwords are hashed using bcryptjs, and authentication uses JWT stored in an HTTP-only cookie.
+
+## Running Tests
+
+<details>
+<summary><strong>Backend tests</strong></summary>
+
+```bash
+cd server
+npm test
+```
+</details>
+
+<details>
+<summary><strong>Frontend tests</strong></summary>
+
+```bash
+cd client
+npm test
+```
+</details>
+
+---
+
+**GetFly Technologies | Internship Development Assignment**
+
